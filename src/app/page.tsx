@@ -17,7 +17,12 @@ export default async function Home() {
       <ProfileHeader name={profile.name} bio={profile.bio} imageUrl={profile.imageUrl} />
       <ul className="mt-8 flex w-full flex-col gap-3">
         {profile.links.map((link) => (
-          <li key={link.id}>
+          <li key={link.id} className="group relative">
+            {/* 다음 카드로 이어지는 줄기. 마지막 카드에서 끝남 */}
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-3 -top-3 left-0 w-0.5 bg-emerald-300 group-last:hidden dark:bg-emerald-800"
+            />
             <LinkCard
               id={link.id}
               title={link.title}
